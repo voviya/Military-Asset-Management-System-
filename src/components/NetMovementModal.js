@@ -1,6 +1,6 @@
 import React from 'react';
 
-const NetMovementModal = ({ onClose }) => {
+const NetMovementModal = ({ onClose, purchases, transfersIn, transfersOut, netMovement }) => {
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal-content" onClick={e => e.stopPropagation()}>
@@ -19,21 +19,21 @@ const NetMovementModal = ({ onClose }) => {
             <tbody>
               <tr>
                 <td>Purchases</td>
-                <td>+5,000</td>
+                <td>+{purchases.toLocaleString()}</td>
               </tr>
               <tr>
                 <td>Transfers In</td>
-                <td>+500</td>
+                <td>+{transfersIn.toLocaleString()}</td>
               </tr>
               <tr>
                 <td>Transfers Out</td>
-                <td>-2,000</td>
+                <td>-{transfersOut.toLocaleString()}</td>
               </tr>
             </tbody>
             <tfoot>
               <tr>
                 <th>Total Net Movement</th>
-                <th>+3,500</th>
+                <th>{netMovement > 0 ? '+' : ''}{netMovement.toLocaleString()}</th>
               </tr>
             </tfoot>
           </table>

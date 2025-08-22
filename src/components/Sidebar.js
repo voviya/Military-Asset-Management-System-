@@ -8,9 +8,12 @@ const Sidebar = () => {
 
   return (
     <aside className="sidebar">
+      <div className="sidebar-logo">
+        MAMS
+      </div>
       <nav className="sidebar-nav">
         <ul>
-          <li><NavLink to="/">Dashboard</NavLink></li>
+          <li><NavLink to="/" end>Dashboard</NavLink></li>
           {(role === 'Admin' || role === 'Logistics Officer') && (
             <li><NavLink to="/purchases">Purchases</NavLink></li>
           )}
